@@ -1,0 +1,1217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMK Taman Sea | Look For It!</title>
+
+<style>
+:root {
+  --blue: #3478f6;
+  --blue-dark: #2456b5;
+  --purple: #8065e8;
+  --light-blue: #edf5ff;
+  --background: #f5f8ff;
+  --white: #ffffff;
+  --text: #172b4d;
+  --muted: #64748b;
+  --border: #dfe8f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+}
+
+/* NAVIGATION */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: white;
+  box-shadow: 0 3px 15px rgba(30,60,100,.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+button, .main-button {
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: bold;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  transition: .2s;
+}
+
+button:hover, .main-button:hover {
+  background: var(--purple);
+  transform: translateY(-2px);
+}
+
+.language {
+  background: #e8f0ff;
+  color: var(--blue-dark);
+}
+
+/* HERO WITH SCHOOL PHOTO */
+
+.hero {
+  min-height: 650px;
+  padding: 100px 7%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.96) 0%,
+      rgba(255,255,255,.84) 45%,
+      rgba(255,255,255,.30) 100%
+    ),
+    url("images/smkta-school.jpg") center center / cover no-repeat;
+}
+
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #e5efff;
+  border: 1px solid #c6dcff;
+  color: var(--blue-dark);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 7vw, 78px);
+  line-height: 1.08;
+  margin-bottom: 22px;
+  color: var(--text);
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: #344563;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  max-width: 560px;
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 7%;
+  margin-top: -35px;
+  position: relative;
+  z-index: 2;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 27px;
+  text-align: center;
+  box-shadow: 0 7px 22px rgba(30,60,100,.07);
+}
+
+.stat-card h3 {
+  font-size: 34px;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* SEARCH AND FILTERS */
+
+.controls {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+input, select, textarea {
+  background: #f8faff;
+  color: var(--text);
+  border: 1px solid #d6e2f2;
+  border-radius: 10px;
+  padding: 14px;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #8998ad;
+}
+
+.controls input {
+  flex: 2;
+  min-width: 190px;
+}
+
+.controls select {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* ITEM CARDS */
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 28px;
+}
+
+.item-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: .25s;
+  box-shadow: 0 6px 22px rgba(30,60,100,.07);
+}
+
+.item-card:hover {
+  transform: translateY(-6px);
+  border-color: #8db7ff;
+}
+
+.item-card img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background: #e8effa;
+}
+
+.item-info {
+  padding: 23px;
+}
+
+.item-info h3 {
+  color: var(--text);
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.item-info p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.item-info button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.status {
+  display: inline-block;
+  background: #e5f5eb;
+  color: #21834b;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px;
+  display: none;
+}
+
+/* ARCHIVE */
+
+.archive-box {
+  background: white;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: 0 6px 22px rgba(30,60,100,.05);
+}
+
+.archive-box h3 {
+  color: var(--blue-dark);
+}
+
+.archive-box ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+.archive-box li {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* CLAIM FORM */
+
+.claim-section {
+  background: linear-gradient(135deg, #e9f2ff, #f0edff);
+}
+
+.claim-form {
+  max-width: 680px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 25px rgba(30,60,100,.07);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.claim-form button {
+  width: 100%;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+/* MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20,35,60,.65);
+  z-index: 20;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.modal-content h2 {
+  color: var(--text);
+}
+
+.modal-content p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.close {
+  float: right;
+  background: #e8f0ff;
+  color: var(--blue-dark);
+  padding: 8px 13px;
+  margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 35px 7%;
+  color: var(--muted);
+  background: white;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  .hero {
+    min-height: 550px;
+    padding: 75px 6%;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: 45px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    margin-top: 25px;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .claim-form {
+    padding: 23px;
+  }
+
+  .items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .item-card img {
+    height: 260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+  <div class="logo">LOOK <span>FOR IT!</span></div>
+
+  <nav>
+    <a href="#home" data-en="Home" data-bm="Utama">Home</a>
+    <a href="#items" data-en="Items" data-bm="Barang">Items</a>
+    <a href="#archive" data-en="Archive" data-bm="Arkib">Archive</a>
+    <a href="#claim" data-en="Claim" data-bm="Tuntutan">Claim</a>
+    <button class="language" onclick="toggleLanguage()">BM</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <span class="tag"
+      data-en="SMK TAMAN SEA • LOST & FOUND"
+      data-bm="SMK TAMAN SEA • HILANG & DIJUMPAI">
+      SMK TAMAN SEA • LOST & FOUND
+    </span>
+
+    <h1>
+      <span data-en="Lost Something?" data-bm="Kehilangan Barang?">Lost Something?</span>
+      <br>
+      <span data-en="Let's Find It." data-bm="Mari Cari.">Let's Find It.</span>
+    </h1>
+
+    <p
+      data-en="Welcome to SMK Taman Sea's Lost and Found platform. Search for your missing belongings and help return found items to their rightful owners."
+      data-bm="Selamat datang ke platform Hilang dan Dijumpai SMK Taman Sea. Cari barang anda yang hilang dan bantu pulangkan barang yang dijumpai kepada pemilik sebenar.">
+      Welcome to SMK Taman Sea's Lost and Found platform. Search for your missing belongings and help return found items to their rightful owners.
+    </p>
+
+    <a href="#items" class="main-button"
+      data-en="Explore Items →"
+      data-bm="Lihat Barang →">
+      Explore Items →
+    </a>
+
+  </div>
+</section>
+
+<!-- STATISTICS -->
+
+<div class="stats">
+
+  <div class="stat-card">
+    <h3 id="totalItems">6</h3>
+    <p data-en="Items Listed" data-bm="Barang Disenaraikan">Items Listed</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>2024–2026</h3>
+    <p data-en="Records Archive" data-bm="Arkib Rekod">Records Archive</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>1</h3>
+    <p data-en="School Community" data-bm="Komuniti Sekolah">School Community</p>
+  </div>
+
+</div>
+
+<!-- LOST AND FOUND -->
+
+<section id="items">
+
+  <div class="section-heading">
+    <h2 data-en="Lost & Found Items" data-bm="Barang Hilang & Dijumpai">
+      Lost & Found Items
+    </h2>
+
+    <p data-en="Search through the reported items below."
+       data-bm="Cari barang yang telah dilaporkan di bawah.">
+      Search through the reported items below.
+    </p>
+  </div>
+
+  <div class="controls">
+
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="Search item name or location..."
+      data-en-placeholder="Search item name or location..."
+      data-bm-placeholder="Cari nama barang atau lokasi..."
+      oninput="renderItems()">
+
+    <select id="yearFilter" onchange="renderItems()">
+      <option value="all" data-en="All Years" data-bm="Semua Tahun">All Years</option>
+      <option value="2026">2026</option>
+      <option value="2025">2025</option>
+      <option value="2024">2024</option>
+    </select>
+
+    <select id="categoryFilter" onchange="renderItems()">
+      <option value="all" data-en="All Categories" data-bm="Semua Kategori">All Categories</option>
+      <option value="Accessories" data-en="Accessories" data-bm="Aksesori">Accessories</option>
+      <option value="Stationery" data-en="Stationery" data-bm="Alat Tulis">Stationery</option>
+      <option value="Bags" data-en="Bags" data-bm="Beg">Bags</option>
+      <option value="Electronics" data-en="Electronics" data-bm="Elektronik">Electronics</option>
+    </select>
+
+  </div>
+
+  <div class="items-grid" id="itemsGrid"></div>
+
+  <div class="empty" id="emptyMessage"
+    data-en="No items found. Try another search."
+    data-bm="Tiada barang dijumpai. Cuba carian lain.">
+    No items found. Try another search.
+  </div>
+
+</section>
+
+<!-- ARCHIVE -->
+
+<section id="archive">
+
+  <div class="section-heading">
+    <h2 data-en="Past Records Archive" data-bm="Arkib Rekod Terdahulu">
+      Past Records Archive
+    </h2>
+
+    <p data-en="Browse previous lost and found records."
+       data-bm="Lihat rekod barang hilang dan dijumpai yang terdahulu.">
+      Browse previous lost and found records.
+    </p>
+  </div>
+
+  <div class="archive-box">
+
+    <h3 data-en="Yearly Records" data-bm="Rekod Tahunan">
+      Yearly Records
+    </h3>
+
+    <ul>
+      <li>
+        <strong>2026</strong>
+        <span data-en="Current records" data-bm="Rekod semasa">Current records</span>
+      </li>
+
+      <li>
+        <strong>2025</strong>
+        <span data-en="Previous records" data-bm="Rekod terdahulu">Previous records</span>
+      </li>
+
+      <li>
+        <strong>2024</strong>
+        <span data-en="Previous records" data-bm="Rekod terdahulu">Previous records</span>
+      </li>
+    </ul>
+
+  </div>
+
+</section>
+
+<!-- CLAIM FORM -->
+
+<section class="claim-section" id="claim">
+
+  <div class="section-heading">
+    <h2 data-en="Claim Your Item" data-bm="Tuntut Barang Anda">
+      Claim Your Item
+    </h2>
+
+    <p data-en="Fill in the form to request your belongings."
+       data-bm="Isi borang untuk menuntut barang anda.">
+      Fill in the form to request your belongings.
+    </p>
+  </div>
+
+  <form class="claim-form" id="claimForm">
+
+    <div class="form-group">
+      <label for="studentName"
+        data-en="Student Name"
+        data-bm="Nama Pelajar">
+        Student Name
+      </label>
+
+      <input
+        id="studentName"
+        type="text"
+        required
+        placeholder="Enter your full name"
+        data-en-placeholder="Enter your full name"
+        data-bm-placeholder="Masukkan nama penuh anda">
+    </div>
+
+    <div class="form-group">
+      <label for="className"
+        data-en="Class"
+        data-bm="Kelas">
+        Class
+      </label>
+
+      <input
+        id="className"
+        type="text"
+        required
+        placeholder="Example: 4 Bestari"
+        data-en-placeholder="Example: 4 Bestari"
+        data-bm-placeholder="Contoh: 4 Bestari">
+    </div>
+
+    <div class="form-group">
+      <label for="itemName"
+        data-en="Item Name"
+        data-bm="Nama Barang">
+        Item Name
+      </label>
+
+      <select id="itemName" required>
+        <option value=""
+          data-en="Select an item"
+          data-bm="Pilih barang">
+          Select an item
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="proof"
+        data-en="Why does this item belong to you?"
+        data-bm="Mengapa barang ini milik anda?">
+        Why does this item belong to you?
+      </label>
+
+      <textarea
+        id="proof"
+        required
+        placeholder="Describe identifying details..."
+        data-en-placeholder="Describe identifying details..."
+        data-bm-placeholder="Terangkan ciri-ciri barang tersebut...">
+      </textarea>
+    </div>
+
+    <button type="submit"
+      data-en="Submit Claim"
+      data-bm="Hantar Tuntutan">
+      Submit Claim
+    </button>
+
+    <p class="notice"
+      data-en="A teacher must verify ownership before handing over any item. This demonstration form does not send or store your information."
+      data-bm="Guru mesti mengesahkan pemilikan sebelum menyerahkan sebarang barang. Borang demonstrasi ini tidak menghantar atau menyimpan maklumat anda.">
+      A teacher must verify ownership before handing over any item. This demonstration form does not send or store your information.
+    </p>
+
+  </form>
+
+</section>
+
+</main>
+
+<!-- ITEM DETAILS POPUP -->
+
+<div class="modal" id="itemModal" onclick="closeModal(event)">
+
+  <div class="modal-content">
+
+    <button class="close" onclick="closeModal()">X</button>
+
+    <img id="modalImage" src="" alt="Lost item">
+
+    <h2 id="modalName"></h2>
+
+    <p id="modalCategory"></p>
+    <p id="modalLocation"></p>
+    <p id="modalDate"></p>
+    <p id="modalDescription"></p>
+
+    <button onclick="goToClaim()"
+      data-en="Claim This Item"
+      data-bm="Tuntut Barang Ini">
+      Claim This Item
+    </button>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>© 2026 SMK Taman Sea – Look For It!</p>
+
+  <p
+    data-en="A smarter way to reunite students with their belongings."
+    data-bm="Cara lebih mudah untuk mengembalikan barang kepada pelajar.">
+    A smarter way to reunite students with their belongings.
+  </p>
+
+</footer>
+
+<script>
+
+/* ITEM DATABASE - SAMPLE RECORDS */
+
+const items = [
+
+  {
+    id: 1,
+    name: "Blue Water Bottle",
+    bmName: "Botol Air Biru",
+    category: "Accessories",
+    location: "School Canteen",
+    bmLocation: "Kantin Sekolah",
+    date: "2026-02-12",
+    image: "images/water-bottle.jpg",
+    description: "A blue water bottle found near the canteen.",
+    bmDescription: "Botol air berwarna biru dijumpai berhampiran kantin.",
+    year: "2026"
+  },
+
+  {
+    id: 2,
+    name: "Black Wallet",
+    bmName: "Dompet Hitam",
+    category: "Accessories",
+    location: "School Hall",
+    bmLocation: "Dewan Sekolah",
+    date: "2026-01-28",
+    image: "images/black-wallet.jpg",
+    description: "A black wallet found in the school hall.",
+    bmDescription: "Dompet hitam dijumpai di dewan sekolah.",
+    year: "2026"
+  },
+
+  {
+    id: 3,
+    name: "Scientific Calculator",
+    bmName: "Kalkulator Saintifik",
+    category: "Stationery",
+    location: "Classroom 4 Bestari",
+    bmLocation: "Kelas 4 Bestari",
+    date: "2025-10-15",
+    image: "images/calculator.jpg",
+    description: "A scientific calculator found inside a classroom.",
+    bmDescription: "Kalkulator saintifik dijumpai di dalam kelas.",
+    year: "2025"
+  },
+
+  {
+    id: 4,
+    name: "School Bag",
+    bmName: "Beg Sekolah",
+    category: "Bags",
+    location: "Library",
+    bmLocation: "Perpustakaan",
+    date: "2025-07-09",
+    image: "images/school-bag.jpg",
+    description: "A school bag found near the library.",
+    bmDescription: "Beg sekolah dijumpai berhampiran perpustakaan.",
+    year: "2025"
+  },
+
+  {
+    id: 5,
+    name: "Set of Keys",
+    bmName: "Seutas Kunci",
+    category: "Accessories",
+    location: "Main Entrance",
+    bmLocation: "Pintu Masuk Utama",
+    date: "2024-11-20",
+    image: "images/keys.jpg",
+    description: "A set of keys found near the main entrance.",
+    bmDescription: "Seutas kunci dijumpai berhampiran pintu masuk utama.",
+    year: "2024"
+  },
+
+  {
+    id: 6,
+    name: "Wireless Earbuds",
+    bmName: "Fon Telinga Tanpa Wayar",
+    category: "Electronics",
+    location: "Sports Court",
+    bmLocation: "Gelanggang Sukan",
+    date: "2024-08-05",
+    image: "images/earbuds.jpg",
+    description: "Wireless earbuds found at the sports court.",
+    bmDescription: "Fon telinga tanpa wayar dijumpai di gelanggang sukan.",
+    year: "2024"
+  }
+
+];
+
+let currentLanguage = "en";
+let selectedItem = null;
+
+/* DATE FORMAT */
+
+function formatDate(dateString) {
+
+  const date = new Date(dateString + "T00:00:00");
+
+  return date.toLocaleDateString(
+    currentLanguage === "bm" ? "ms-MY" : "en-GB",
+    {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }
+  );
+
+}
+
+/* CATEGORY TRANSLATION */
+
+function categoryName(category) {
+
+  if (currentLanguage === "en") {
+    return category;
+  }
+
+  const translations = {
+    Accessories: "Aksesori",
+    Stationery: "Alat Tulis",
+    Bags: "Beg",
+    Electronics: "Elektronik"
+  };
+
+  return translations[category] || category;
+
+}
+
+/* DISPLAY ITEMS */
+
+function renderItems() {
+
+  const grid = document.getElementById("itemsGrid");
+
+  const search = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  const year = document.getElementById("yearFilter").value;
+
+  const category = document.getElementById("categoryFilter").value;
+
+  grid.innerHTML = "";
+
+  const filtered = items.filter(item => {
+
+    const itemText = (
+      item.name + " " +
+      item.bmName + " " +
+      item.location + " " +
+      item.bmLocation
+    ).toLowerCase();
+
+    return itemText.includes(search) &&
+      (year === "all" || item.year === year) &&
+      (category === "all" || item.category === category);
+
+  });
+
+  document.getElementById("emptyMessage").style.display =
+    filtered.length ? "none" : "block";
+
+  filtered.forEach(item => {
+
+    const name = currentLanguage === "bm"
+      ? item.bmName
+      : item.name;
+
+    const location = currentLanguage === "bm"
+      ? item.bmLocation
+      : item.location;
+
+    const card = document.createElement("article");
+    card.className = "item-card";
+
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = name;
+
+    img.onerror = function() {
+      this.alt = "Image unavailable: " + name;
+    };
+
+    const info = document.createElement("div");
+    info.className = "item-info";
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = currentLanguage === "bm"
+      ? "DIJUMPAI"
+      : "FOUND";
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const categoryText = document.createElement("p");
+    categoryText.textContent =
+      (currentLanguage === "bm" ? "Kategori: " : "Category: ") +
+      categoryName(item.category);
+
+    const locationText = document.createElement("p");
+    locationText.textContent =
+      (currentLanguage === "bm" ? "Lokasi: " : "Location: ") +
+      location;
+
+    const dateText = document.createElement("p");
+    dateText.textContent =
+      (currentLanguage === "bm" ? "Tarikh: " : "Date: ") +
+      formatDate(item.date);
+
+    const button = document.createElement("button");
+
+    button.textContent = currentLanguage === "bm"
+      ? "Lihat Butiran"
+      : "View Details";
+
+    button.addEventListener("click", () => showDetails(item.id));
+
+    info.append(
+      status,
+      title,
+      categoryText,
+      locationText,
+      dateText,
+      button
+    );
+
+    card.append(img, info);
+
+    grid.appendChild(card);
+
+  });
+
+  updateClaimOptions();
+
+}
+
+/* CLAIM FORM ITEM OPTIONS */
+
+function updateClaimOptions() {
+
+  const select = document.getElementById("itemName");
+
+  const previous = select.value;
+
+  select.innerHTML = "";
+
+  const first = document.createElement("option");
+
+  first.value = "";
+
+  first.textContent = currentLanguage === "bm"
+    ? "Pilih barang"
+    : "Select an item";
+
+  select.appendChild(first);
+
+  items.forEach(item => {
+
+    const option = document.createElement("option");
+
+    option.value = item.id;
+
+    option.textContent = currentLanguage === "bm"
+      ? item.bmName
+      : item.name;
+
+    select.appendChild(option);
+
+  });
+
+  if (items.some(item => String(item.id) === previous)) {
+    select.value = previous;
+  }
+
+}
+
+/* ITEM DETAILS POPUP */
+
+function showDetails(id) {
+
+  const item = items.find(entry => entry.id === id);
+
+  if (!item) return;
+
+  selectedItem = item;
+
+  document.getElementById("modalImage").src = item.image;
+
+  document.getElementById("modalName").textContent =
+    currentLanguage === "bm" ? item.bmName : item.name;
+
+  document.getElementById("modalCategory").textContent =
+    (currentLanguage === "bm" ? "Kategori: " : "Category: ") +
+    categoryName(item.category);
+
+  document.getElementById("modalLocation").textContent =
+    (currentLanguage === "bm" ? "Lokasi: " : "Location: ") +
+    (currentLanguage === "bm" ? item.bmLocation : item.location);
+
+  document.getElementById("modalDate").textContent =
+    (currentLanguage === "bm" ? "Tarikh: " : "Date: ") +
+    formatDate(item.date);
+
+  document.getElementById("modalDescription").textContent =
+    currentLanguage === "bm"
+      ? item.bmDescription
+      : item.description;
+
+  document.getElementById("itemModal").style.display = "flex";
+
+}
+
+function closeModal(event) {
+
+  if (!event || event.target.id === "itemModal") {
+
+    document.getElementById("itemModal").style.display = "none";
+
+  }
+
+}
+
+/* GO TO CLAIM FORM */
+
+function goToClaim() {
+
+  if (selectedItem) {
+
+    document.getElementById("itemName").value = selectedItem.id;
+
+  }
+
+  closeModal();
+
+  document.getElementById("claim").scrollIntoView();
+
+}
+
+/* LANGUAGE SWITCHER */
+
+function toggleLanguage() {
+
+  currentLanguage = currentLanguage === "en" ? "bm" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+
+    element.textContent = element.dataset[currentLanguage];
+
+  });
+
+  document.querySelectorAll("[data-en-placeholder]").forEach(element => {
+
+    element.placeholder =
+      element.dataset[currentLanguage + "Placeholder"];
+
+  });
+
+  document.querySelector(".language").textContent =
+    currentLanguage === "en" ? "BM" : "EN";
+
+  document.documentElement.lang =
+    currentLanguage === "bm" ? "ms" : "en";
+
+  renderItems();
+
+  if (
+    selectedItem &&
+    document.getElementById("itemModal").style.display === "flex"
+  ) {
+
+    showDetails(selectedItem.id);
+
+  }
+
+}
+
+/* CLAIM FORM DEMONSTRATION */
+
+document.getElementById("claimForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    const message = currentLanguage === "bm"
+
+      ? "Tuntutan anda telah disediakan untuk semakan guru. Sila tunjukkan maklumat ini kepada guru bertugas. Borang demo ini tidak menghantar tuntutan secara automatik."
+
+      : "Your claim is ready for teacher review. Please show these details to a teacher. This demo form does not automatically send your claim.";
+
+    alert(message);
+
+    this.reset();
+
+  }
+);
+
+/* INITIALISE WEBSITE */
+
+document.getElementById("totalItems").textContent = items.length;
+
+renderItems();
+
+</script>
+
+</body>
+</html>
